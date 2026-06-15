@@ -1,0 +1,291 @@
+/* Reset */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#ffffff;
+    color:#222;
+    line-height:1.6;
+    transition:0.3s;
+}
+
+/* Dark Mode */
+
+body.dark{
+    background:#121212;
+    color:#f5f5f5;
+}
+
+body.dark .card,
+body.dark .testimonial,
+body.dark .contact-form input,
+body.dark .contact-form textarea{
+    background:#1e1e1e;
+    color:white;
+}
+
+/* Container */
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* Navbar */
+
+.header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+body.dark .header{
+    background:#1a1a1a;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+}
+
+.logo{
+    text-decoration:none;
+    font-size:1.5rem;
+    font-weight:bold;
+    color:inherit;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:inherit;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#007bff;
+}
+
+.nav-actions{
+    display:flex;
+    gap:10px;
+}
+
+#theme-toggle,
+.hamburger{
+    border:none;
+    background:none;
+    font-size:1.3rem;
+    cursor:pointer;
+}
+
+.hamburger{
+    display:none;
+}
+
+/* Hero */
+
+.hero{
+    padding:100px 0;
+}
+
+.hero-content{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.hero-image img{
+    width:100%;
+    border-radius:12px;
+}
+
+.hero h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.hero p{
+    margin-bottom:20px;
+}
+
+/* Button */
+
+.btn{
+    display:inline-block;
+    padding:12px 24px;
+    background:#007bff;
+    color:white;
+    text-decoration:none;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+/* Sections */
+
+.section{
+    padding:80px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+/* Features */
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.card{
+    background:#f5f5f5;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card i{
+    font-size:2rem;
+    margin-bottom:15px;
+    color:#007bff;
+}
+
+/* About */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.about-image img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* Testimonials */
+
+.testimonial-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.testimonial{
+    background:#f5f5f5;
+    padding:25px;
+    border-radius:10px;
+}
+
+/* Contact */
+
+.contact-form{
+    max-width:600px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.contact-form input,
+.contact-form textarea{
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+/* Footer */
+
+.footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* Scroll Animation */
+
+.reveal{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .hamburger{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        position:absolute;
+        top:70px;
+        left:0;
+        width:100%;
+        background:white;
+        padding:20px;
+    }
+
+    body.dark .nav-links{
+        background:#1a1a1a;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .hero-content,
+    .about-grid,
+    .feature-grid,
+    .testimonial-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:2rem;
+    }
+}
